@@ -1273,3 +1273,145 @@ a {
         display: none;
     }
 }
+
+/* ==========================================================================
+   Responsividad móvil (teléfonos): barra superior de una sola fila, banner
+   de modo prueba compacto, KPIs en dos columnas y espaciados reducidos.
+   ========================================================================== */
+
+@media (max-width: 860px) {
+    /* La barra superior nunca se parte en varias filas: el menú lateral móvil se ancla a su altura fija. */
+    .fiori-shellbar {
+        flex-wrap: nowrap;
+        height: var(--sapShellHeight);
+        min-height: var(--sapShellHeight);
+        box-sizing: border-box;
+        gap: 0.6rem;
+    }
+
+    .fiori-shellbar-brand {
+        flex: 1 1 auto;
+        gap: 0.6rem;
+    }
+
+    .fiori-shellbar-actions {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 0.4rem;
+    }
+
+    .fiori-tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .fiori-shellbar {
+        padding: 0.4rem 0.7rem;
+    }
+
+    .fiori-menu-toggle {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+    }
+
+    .fiori-shellbar-title {
+        font-size: 0.98rem;
+    }
+
+    /* Rol, "Modo Prueba" y "Sin sesión" ya se muestran en el banner y en el panel principal. */
+    .fiori-shellbar-tag,
+    .fiori-shellbar-actions .sap-badge {
+        display: none;
+    }
+
+    .fiori-shellbar-actions .fiori-btn {
+        min-height: 32px;
+        padding: 0.3rem 0.7rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .fiori-debug-banner {
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        padding: 0.35rem 0.75rem;
+        font-size: 0.76rem;
+    }
+
+    .fiori-debug-banner-title {
+        flex-wrap: nowrap;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .fiori-debug-banner > span {
+        display: none;
+    }
+
+    .fiori-main {
+        padding: 0.75rem;
+    }
+
+    .fiori-card {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .fiori-page-title {
+        font-size: 1.25rem;
+    }
+
+    .fiori-page-header {
+        align-items: flex-start;
+        margin-bottom: 0.85rem;
+    }
+
+    /* Rejillas de indicadores en dos columnas en lugar de una tarjeta por fila. */
+    /* Selector reforzado para superar la regla auto-fit genérica de .fiori-grid (mayor especificidad). */
+    .fiori-grid.fiori-grid:not(.fiori-grid--x):not(.fiori-grid--y):has(> .fiori-kpi) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.6rem;
+    }
+
+    .fiori-kpi {
+        padding: 0.65rem 0.75rem;
+        min-width: 0;
+    }
+
+    .fiori-kpi-label {
+        font-size: 0.66rem;
+        letter-spacing: 0.02em;
+    }
+
+    .fiori-kpi-value {
+        font-size: 1.3rem;
+        overflow-wrap: anywhere;
+    }
+
+    .fiori-kpi-sub {
+        font-size: 0.72rem;
+    }
+
+    .fiori-tab {
+        padding: 0.55rem 0.75rem;
+        font-size: 0.84rem;
+    }
+
+    .fiori-actions,
+    .fiori-actions-row {
+        flex-wrap: wrap;
+    }
+
+    /* El detalle expandido de una fila queda fijo al ancho visible aunque la tabla se desplace en horizontal. */
+    .fiori-table-wrap .fiori-detail-panel {
+        position: sticky;
+        left: 0.5rem;
+        box-sizing: border-box;
+        max-width: calc(100vw - 4rem);
+    }
+}
