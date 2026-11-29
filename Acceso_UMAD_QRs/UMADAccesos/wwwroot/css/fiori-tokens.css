@@ -77,6 +77,7 @@ a {
 
 .fiori-shell {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     background-color: var(--sapBackgroundColor);
@@ -1300,6 +1301,15 @@ a {
         gap: 0.4rem;
     }
 
+    .fiori-shellbar-tag,
+    .fiori-shellbar-actions .sap-badge {
+        display: none;
+    }
+
+    .fiori-sidebar .fiori-nav-link {
+        min-height: 44px;
+    }
+
     .fiori-tab {
         white-space: nowrap;
         flex-shrink: 0;
@@ -1312,8 +1322,10 @@ a {
     }
 
     .fiori-menu-toggle {
-        width: 36px;
-        height: 36px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        line-height: 1;
         flex-shrink: 0;
     }
 
@@ -1321,14 +1333,8 @@ a {
         font-size: 0.98rem;
     }
 
-    /* Rol, "Modo Prueba" y "Sin sesión" ya se muestran en el banner y en el panel principal. */
-    .fiori-shellbar-tag,
-    .fiori-shellbar-actions .sap-badge {
-        display: none;
-    }
-
     .fiori-shellbar-actions .fiori-btn {
-        min-height: 32px;
+        min-height: 36px;
         padding: 0.3rem 0.7rem;
         font-size: 0.8rem;
         white-space: nowrap;

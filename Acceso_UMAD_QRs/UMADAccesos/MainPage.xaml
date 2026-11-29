@@ -3,7 +3,14 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:components="clr-namespace:UMADAccesos.Components"
              x:Class="UMADAccesos.MainPage"
-             BackgroundColor="#F5F7FA">
+             SafeAreaEdges="All">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#002244" Offset="0.0" />
+            <GradientStop Color="#003366" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
 
     <BlazorWebView x:Name="blazorWebView" HostPage="wwwroot/index.html">
         <BlazorWebView.RootComponents>
